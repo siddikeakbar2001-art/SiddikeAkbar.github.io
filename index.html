@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shamiliyah | Intellectual Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              stone: tailwind.colors.slate, // REMAP: Global switch to Cool Gray (Slate)
+              brand: tailwind.colors.teal,  // NEW: Intellectual/Tech Accent
+            },
+            animation: {
+              'scroll-left': 'scroll-left 40s linear infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'fade-in': 'fadeIn 0.8s ease-out forwards',
+            },
+            keyframes: {
+              'scroll-left': {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            typography: (theme) => ({
+              DEFAULT: {
+                css: {
+                  color: theme('colors.stone.800'),
+                  fontFamily: 'Crimson Pro, serif',
+                  h1: { fontFamily: 'Crimson Pro, serif', fontWeight: '300' },
+                  h2: { fontFamily: 'Crimson Pro, serif', fontWeight: '300' },
+                  h3: { fontFamily: 'Crimson Pro, serif', fontWeight: '400' },
+                  strong: { fontWeight: '700' },
+                },
+              },
+              invert: {
+                css: {
+                  color: theme('colors.stone.200'),
+                }
+              }
+            }),
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --parchment: #f8fafc; /* Slate-50 */
+        --ink: #020617;       /* Slate-950 */
+        --accent: #0d9488;    /* Teal-600 */
+        --border: #e2e8f0;    /* Slate-200 */
+      }
+      
+      .dark {
+        --parchment: #020617; /* Slate-950 */
+        --ink: #f1f5f9;       /* Slate-100 */
+        --accent: #2dd4bf;    /* Teal-400 */
+        --border: #1e293b;    /* Slate-800 */
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--parchment);
+        color: var(--ink);
+        transition: background-color 0.5s ease, color 0.5s ease;
+        overflow-x: hidden;
+      }
+
+      /* Reduced Grain Overlay for Cleaner Look */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        opacity: 0.02; 
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      /* Vignette */
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.03) 100%);
+        pointer-events: none;
+        z-index: 9998;
+      }
+      .dark body::after {
+        background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.4) 100%);
+      }
+
+      /* Selection Style: Teal */
+      ::selection {
+        background: #99f6e4; /* Teal-200 */
+        color: #115e59;      /* Teal-800 */
+      }
+      .dark ::selection {
+        background: #134e4a;
+        color: #ccfbf1;
+      }
+
+      .font-serif {
+        font-family: 'Crimson Pro', serif;
+      }
+      
+      /* Refined Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+      .dark ::-webkit-scrollbar-thumb { background: #334155; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+      .page-enter {
+        animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .vertical-text {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      }
+
+      /* Drop Cap for Monograph Reading */
+      .drop-cap::first-letter {
+        float: left;
+        font-family: 'Crimson Pro', serif;
+        font-weight: 700;
+        font-size: 4.5rem;
+        line-height: 0.85;
+        margin-right: 0.75rem;
+        margin-top: 0.25rem;
+        color: var(--ink);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
